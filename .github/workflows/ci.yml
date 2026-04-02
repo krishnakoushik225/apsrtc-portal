@@ -1,0 +1,59 @@
+# Continuous integration: backend + frontend tests on every push and PR.
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: .NET (APSRTC.Api.Tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apsrtc-dotnet/APSRTC.Api.Tests
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore and test
+        run: |
+          dotnet restore
+          dotnet test --configuration Release --no-restore --verbosity normal
+
+  frontend:
+    name: React (Jest / CRACO)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apsrtc-react
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apsrtc-react/package-lock.json
+
+      - name: Install and test
+        env:
+          CI: true
+        run: |
+          npm ci
+          npm test -- --watchAll=false

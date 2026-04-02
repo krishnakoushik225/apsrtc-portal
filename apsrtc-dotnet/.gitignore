@@ -1,0 +1,15 @@
+# Build outputs
+**/bin/
+**/obj/
+**/out/
+
+# IDE / tooling
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+
+# Local env (use .env.example as template)
+.env
+.env.*.local

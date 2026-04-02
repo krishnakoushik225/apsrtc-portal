@@ -13,6 +13,9 @@ target/
 # Mac
 .DS_Store
 
+# Keep UI captures under docs/ui/ (ignore ad-hoc desktop screenshots at repo root)
+/Screenshot*.png
+
 # IDE
 .idea/
 .vscode/
